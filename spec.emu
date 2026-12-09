@@ -3392,7 +3392,6 @@ contributors: Nicolò Ribaudo
         <emu-grammar>
             ExplicitExportFromClause : NamedExports
             NamedExports : `{` `}`
-            AliasedExportSpecifier : ModuleExportName `as` ModuleExportName
         </emu-grammar>
         <emu-alg>
           1. Return a new empty List.
