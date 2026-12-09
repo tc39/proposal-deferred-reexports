@@ -3103,7 +3103,7 @@ contributors: Nicolò Ribaudo
         </emu-grammar>
         <ul>
           <li>
-            <ins>It is a Syntax Error if UnaliasedImportNames of |NamedImports| contains any |StringLiteral|s.</ins>
+            <ins>It is a Syntax Error if the UnaliasedImportNames of |NamedImports| contains any |StringLiteral|s.</ins>
           </li>
           <li>
             <ins>For each |IdentifierName| _n_ in the UnaliasedImportNames of |NamedImports|: It is a Syntax Error if the StringValue of _n_ is a |ReservedWord| or the StringValue of _n_ is one of *"arguments"*, *"await"*, *"eval"*, *"implements"*, *"interface"*, *"let"*, *"package"*, *"private"*, *"protected"*, *"public"*, *"static"*, or *"yield"*.</ins>
