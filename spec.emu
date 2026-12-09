@@ -113,7 +113,7 @@ contributors: Nicolò Ribaudo
           <p>ResolveExport <del>is side-effect free</del> <ins>has no observable side effects</ins>. Each time this operation is called with a specific _exportName_, _resolveSet_ pair as arguments it must return the same result. An implementation might choose to pre-compute or cache the ResolveExport results for the [[Exports]] of each module namespace exotic object.</p>
         </emu-note>
 
-        <emu-clause id="sec-EnsureDeferredExportEvaluated" type="abstract operation">
+        <emu-clause id="sec-ensuredeferredexportevaluated" type="abstract operation">
           <h1>
             <ins>
               EnsureDeferredExportEvaluated (
@@ -514,7 +514,7 @@ contributors: Nicolò Ribaudo
           </emu-table>
         </ins>
 
-        <p><ins>An <dfn id="optionalmodulerequest-record" variants="OptionalModuleRequest Records">OptionalModuleRequest Record</dfn> represents the request to import a module due to an optional indirect export (see <emu-xref href="#sec-GetOptionalIndirectExportsModuleRequests" title></emu-xref>) being imported. It is a ModuleRequest Record with the following additional fields:</ins></p>
+        <p><ins>An <dfn id="optionalmodulerequest-record" variants="OptionalModuleRequest Records">OptionalModuleRequest Record</dfn> represents the request to import a module due to an optional indirect export (see <emu-xref href="#sec-getoptionalindirectexportsmodulerequests" title></emu-xref>) being imported. It is a ModuleRequest Record with the following additional fields:</ins></p>
         <ins class="block">
           <emu-table id="table-optionalmodulerequest-fields" caption="OptionalModuleRequest Record Fields">
             <table>
@@ -544,7 +544,7 @@ contributors: Nicolò Ribaudo
           </emu-table>
         </ins>
 
-        <emu-clause id="sec-AllImportedNames" type="abstract operation">
+        <emu-clause id="sec-allimportednames" type="abstract operation">
           <h1>
             <ins>
               AllImportedNames (
@@ -562,7 +562,7 @@ contributors: Nicolò Ribaudo
           </emu-alg>
         </emu-clause>
 
-        <emu-clause id="sec-MergeImportedNames" type="abstract operation">
+        <emu-clause id="sec-mergeimportednames" type="abstract operation">
           <h1>
             <ins>
               MergeImportedNames (
@@ -587,7 +587,7 @@ contributors: Nicolò Ribaudo
           </emu-alg>
         </emu-clause>
 
-        <emu-clause id="sec-ExcludeImportedNames" type="abstract operation">
+        <emu-clause id="sec-excludeimportednames" type="abstract operation">
           <h1>
             <ins>
               ExcludeImportedNames (
@@ -609,7 +609,7 @@ contributors: Nicolò Ribaudo
           </emu-alg>
         </emu-clause>
 
-        <emu-clause id="sec-ListAppendUnique" type="abstract operation">
+        <emu-clause id="sec-listappendunique" type="abstract operation">
           <h1>
             <ins>
               ListAppendUnique (
@@ -746,7 +746,7 @@ contributors: Nicolò Ribaudo
           <p>TODO: when integrating with `import source`, assert that [[ImportedNames]].[[Direct]] is an empty List.</p>
         </emu-note>
 
-        <emu-clause id="sec-ExportFromDeclarationModuleRequest" type="abstract operation">
+        <emu-clause id="sec-exportfromdeclarationmodulerequest" type="abstract operation">
           <h1>
             <ins>
               ExportFromDeclarationModuleRequest (
@@ -1551,7 +1551,7 @@ contributors: Nicolò Ribaudo
             </emu-alg>
           </emu-clause>
 
-          <emu-clause id="sec-BuildLinkingList" type="abstract operation">
+          <emu-clause id="sec-buildlinkinglist" type="abstract operation">
             <h1>
               <ins>
                 BuildLinkingList (
@@ -1582,7 +1582,7 @@ contributors: Nicolò Ribaudo
             </emu-alg>
           </emu-clause>
 
-          <emu-clause id="sec-ValidateAllRequestedOptionalNamespaceExports" type="abstract operation">
+          <emu-clause id="sec-validateallrequestedoptionalnamespaceexports" type="abstract operation">
             <h1>
               <ins>
                 ValidateAllRequestedOptionalNamespaceExports (
@@ -1603,7 +1603,7 @@ contributors: Nicolò Ribaudo
             </emu-alg>
           </emu-clause>
 
-          <emu-clause id="sec-ValidateOwnNamespaceExports" type="abstract operation">
+          <emu-clause id="sec-validateownnamespaceexports" type="abstract operation">
             <h1>
               <ins>
                 ValidateOwnNamespaceExports (
@@ -1659,7 +1659,7 @@ contributors: Nicolò Ribaudo
             </emu-note>
           </emu-clause>
 
-          <emu-clause id="sec-ValidateRequestedOptionalIndirectExports" type="abstract operation">
+          <emu-clause id="sec-validaterequestedoptionalindirectexports" type="abstract operation">
             <h1>
               <ins>
                 ValidateRequestedOptionalIndirectExports (
@@ -1818,7 +1818,7 @@ contributors: Nicolò Ribaudo
             </emu-note>
           </emu-clause>
 
-          <emu-clause id="sec-BuildEvaluationList" type="abstract operation">
+          <emu-clause id="sec-buildevaluationlist" type="abstract operation">
             <h1>
               <ins>
                 BuildEvaluationList (
@@ -1899,7 +1899,7 @@ contributors: Nicolò Ribaudo
               1. <ins>Return GatherAsynchronousTransitiveDependenciesForRequests(_module_, _module_.[[RequestedModules]], _seen_, _previouslyImportedNames_).</ins>
             </emu-alg>
 
-            <emu-clause id="sec-GatherAsynchronousTransitiveDependenciesForRequests" type="abstract operation">
+            <emu-clause id="sec-gatherasynchronoustransitivedependenciesforrequests" type="abstract operation">
               <h1>
                 <ins>
                   GatherAsynchronousTransitiveDependenciesForRequests (
@@ -1931,7 +1931,7 @@ contributors: Nicolò Ribaudo
           </emu-clause>
         </emu-clause>
 
-        <emu-clause id="sec-GetNewOptionalIndirectExportsModuleRequests" type="abstract operation">
+        <emu-clause id="sec-getnewoptionalindirectexportsmodulerequests" type="abstract operation">
           <h1>
             <ins>
               GetNewOptionalIndirectExportsModuleRequests (
@@ -1958,7 +1958,7 @@ contributors: Nicolò Ribaudo
           </emu-alg>
         </emu-clause>
 
-        <emu-clause id="sec-CopyPreviouslyImportedNames" type="abstract operation">
+        <emu-clause id="sec-copypreviouslyimportednames" type="abstract operation">
           <h1>
             <ins>
               CopyPreviouslyImportedNames (
@@ -2908,7 +2908,7 @@ contributors: Nicolò Ribaudo
             </emu-alg>
           </emu-clause>
 
-          <emu-clause id="sec-GetOptionalIndirectExportsModuleRequests" type="concrete method" number="3">
+          <emu-clause id="sec-getoptionalindirectexportsmodulerequests" type="concrete method" number="3">
             <h1>
               <ins>
                 GetOptionalIndirectExportsModuleRequests (
@@ -3239,7 +3239,7 @@ contributors: Nicolò Ribaudo
         </emu-alg>
       </emu-clause>
 
-      <emu-clause id="sec-DirectImportedNames" type="sdo">
+      <emu-clause id="sec-static-semantics-directimportednames" type="sdo">
         <h1>
           <ins>
             Static Semantics: DirectImportedNames ( ): a List of unique Strings
@@ -3327,7 +3327,7 @@ contributors: Nicolò Ribaudo
         </emu-alg>
       </emu-clause>
 
-      <emu-clause id="sec-FilteredNamespaceImportedNames" type="sdo">
+      <emu-clause id="sec-static-semantics-filterednamespaceimportednames" type="sdo">
         <h1>
           <ins>
             Static Semantics: FilteredNamespaceImportedNames ( ): ~all~ or a List of unique Strings
@@ -3422,7 +3422,7 @@ contributors: Nicolò Ribaudo
         </emu-alg>
       </emu-clause>
 
-      <emu-clause id="sec-imports-UnaliasedImportNames" type="sdo">
+      <emu-clause id="sec-static-semantics-unaliasedimportnames" type="sdo">
         <h1>
           <ins>Static Semantics: UnaliasedImportNames ( ): a List of either |StringLiteral| or |IdentifierName| Parse Nodes</ins>
         </h1>
@@ -3452,7 +3452,7 @@ contributors: Nicolò Ribaudo
         </emu-alg>
       </emu-clause>
 
-      <emu-clause id="sec-FilteredNamespaceNames" type="sdo">
+      <emu-clause id="sec-static-semantics-filterednamespacenames" type="sdo">
         <h1>
           <ins>
             Static Semantics: FilteredNamespaceNames ( ): a List of Strings
