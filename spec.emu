@@ -130,8 +130,8 @@ contributors: Nicolò Ribaudo
           <emu-alg>
             1. If _seen_ contains _module_, return ~unused~.
             1. Append _module_ to _seen_.
-            1. Let _optionalRequests_ be _module_.GetOptionalIndirectExportsModuleRequests(« _exportName_ »).
-            1. For each OptionalModuleRequest Record _request_ of _optionalRequests_, do
+            1. Let _optionalIndirectRequests_ be _module_.GetOptionalIndirectExportsModuleRequests(« _exportName_ »).
+            1. For each OptionalModuleRequest Record _request_ of _optionalIndirectRequests_, do
               1. If _request_.[[Phase]] is ~evaluation~, then
                 1. Let _requestedModule_ be GetImportedModule(_module_, _request_).
                 1. If _request_.[[IsStarExport]] is *true*, then
