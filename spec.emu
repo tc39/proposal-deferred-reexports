@@ -1596,9 +1596,9 @@ contributors: Nicolò Ribaudo
             </dl>
             <emu-alg>
               1. For each ModuleImportedNames Record _r_ of _previouslyImportedNames_, do
-                1. Let _names_ be _r_.[[ImportedNames]].
-                1. If _names_.[[Namespace]] is ~all~, perform ? ValidateOwnNamespaceExports(_r_.[[Module]], ~all~).
-                1. Perform ? ValidateRequestedOptionalIndirectExports(_r_.[[Module]], AllImportedNames(_names_)).
+                1. Let _importedNames_ be _r_.[[ImportedNames]].
+                1. If _importedNames_.[[Namespace]] is ~all~, perform ? ValidateOwnNamespaceExports(_r_.[[Module]], ~all~).
+                1. Perform ? ValidateRequestedOptionalIndirectExports(_r_.[[Module]], AllImportedNames(_importedNames_)).
               1. Return ~unused~.
             </emu-alg>
           </emu-clause>
@@ -1971,9 +1971,9 @@ contributors: Nicolò Ribaudo
           <emu-alg>
             1. Let _copy_ be a new empty List.
             1. For each ModuleImportedNames Record _r_ of _previouslyImportedNames_, do
-              1. Let _names_ be _r_.[[ImportedNames]].
-              1. If _names_.[[Direct]] is ~all~, let _direct_ be ~all~; else let _direct_ be a copy of the List _names_.[[Direct]].
-              1. If _names_.[[Namespace]] is ~all~, let _namespace_ be ~all~; else let _namespace_ be a copy of the List _names_.[[Namespace]].
+              1. Let _importedNames_ be _r_.[[ImportedNames]].
+              1. If _importedNames_.[[Direct]] is ~all~, let _direct_ be ~all~; else let _direct_ be a copy of the List _importedNames_.[[Direct]].
+              1. If _importedNames_.[[Namespace]] is ~all~, let _namespace_ be ~all~; else let _namespace_ be a copy of the List _importedNames_.[[Namespace]].
               1. Append a new ModuleImportedNames Record { [[Module]]: _r_.[[Module]], [[ImportedNames]]: a new ImportedNames Record { [[Direct]]: _direct_, [[Namespace]]: _namespace_ } } to _copy_.
             1. Return _copy_.
           </emu-alg>
