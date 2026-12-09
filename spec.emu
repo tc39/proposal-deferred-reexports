@@ -1644,7 +1644,7 @@ contributors: Nicolò Ribaudo
             </h1>
             <dl class="header">
               <dt>description</dt>
-              <dd>It throws an error if _module_ does not have an unambiguous export for _name_.</dd>
+              <dd>It throws a *SyntaxError* exception if _name_ cannot be resolved in _module_, or if _ambiguityHandling_ is ~disallow-ambiguous~ and multiple bindings were found for _name_.</dd>
             </dl>
             <emu-alg>
               1. Let _resolution_ be _module_.ResolveExport(_name_).
