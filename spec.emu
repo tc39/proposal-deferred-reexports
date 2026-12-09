@@ -3204,8 +3204,8 @@ contributors: Nicolò Ribaudo
         <emu-grammar><ins>NameSpaceImport : NamedImports `as` ImportedBinding</ins></emu-grammar>
         <emu-alg>
           1. <ins>Let _localName_ be the StringValue of |ImportedBinding|.</ins>
-          1. <ins>Let _namespaceImportedNames_ be the FilteredNamespaceImportedNames of |NamedImports|.</ins>
-          1. <ins>Let _entry_ be the ImportEntry Record { [[ModuleRequest]]: _module_, [[ImportName]]: ~filtered-namespace~, [[LocalName]]: _localName_, [[NamespaceNamesFilter]]: _namespaceImportedNames_ }.</ins>
+          1. <ins>Let _filteredNamespaceImportedNames_ be the FilteredNamespaceImportedNames of |NamedImports|.</ins>
+          1. <ins>Let _entry_ be the ImportEntry Record { [[ModuleRequest]]: _module_, [[ImportName]]: ~filtered-namespace~, [[LocalName]]: _localName_, [[NamespaceNamesFilter]]: _filteredNamespaceImportedNames_ }.</ins>
           1. <ins>Return « _entry_ ».</ins>
         </emu-alg>
         <emu-grammar>NamedImports : `{` `}`</emu-grammar>
@@ -3777,8 +3777,8 @@ contributors: Nicolò Ribaudo
         <emu-grammar><ins>ExplicitExportFromClause : NamedExports `as` ModuleExportName</ins></emu-grammar>
         <emu-alg>
           1. <ins>Let _exportName_ be the StringValue of |ModuleExportName|.</ins>
-          1. <ins>Let _importedNames_ be the FilteredNamespaceImportedNames of |NamedExports|.</ins>
-          1. <ins>Let _entry_ be the ExportEntry Record { [[ModuleRequest]]: _module_, [[ImportName]]: ~filtered-namespace~, [[LocalName]]: *null*, [[ExportName]]: _exportName_, [[NamespaceNamesFilter]]: _importedNames_ }.</ins>
+          1. <ins>Let _filteredNamespaceImportedNames_ be the FilteredNamespaceImportedNames of |NamedExports|.</ins>
+          1. <ins>Let _entry_ be the ExportEntry Record { [[ModuleRequest]]: _module_, [[ImportName]]: ~filtered-namespace~, [[LocalName]]: *null*, [[ExportName]]: _exportName_, [[NamespaceNamesFilter]]: _filteredNamespaceImportedNames_ }.</ins>
           1. <ins>Return « _entry_ ».</ins>
         </emu-alg>
         <emu-grammar>NamedExports : `{` `}`</emu-grammar>
