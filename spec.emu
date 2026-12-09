@@ -1024,14 +1024,14 @@ contributors: Nicolò Ribaudo
               ReadyForSyncExecution (
                 _module_: a Module Record,
                 <ins>_importedNames_: ~all~ or a List of Strings,</ins>
-                <ins>_onDeferredNamespace_: ~ignore-deferred-namespace~ or ~gather-async-dependencies~,</ins>
+                <ins>_deferredNamespaceHandling_: ~ignore-deferred-namespace~ or ~gather-async-dependencies~,</ins>
                 optional _seen_: a List of <del>Module Records</del><ins>ModuleImportedNames Records</ins>,
               ): a Boolean
             </h1>
             <dl class="header">
               <dt>description</dt>
               <!-- &zwj; to prevent ecmarkup from wrapping this in a <p> -->
-              <dd>&zwj;<ins>It tests whether a given (_module_, _importedNames_) pair can be safely evaluated through EvaluateModuleSync. _onDeferredNamespace_ has the same meaning as for BuildEvaluationList: this operation checks the modules that BuildEvaluationList collects when called with the same _onDeferredNamespace_.</ins></dd>
+              <dd>&zwj;<ins>It tests whether a given (_module_, _importedNames_) pair can be safely evaluated through EvaluateModuleSync. _deferredNamespaceHandling_ has the same meaning as for BuildEvaluationList: this operation checks the modules that BuildEvaluationList collects when called with the same _deferredNamespaceHandling_.</ins></dd>
             </dl>
             <emu-alg>
               1. If _module_ is not a Cyclic Module Record, return *true*.
@@ -1045,7 +1045,7 @@ contributors: Nicolò Ribaudo
                   1. If _module_.[[Status]] is either ~evaluating~ or ~evaluating-async~, return *false*.
                   1. Assert: _module_.[[Status]] is either ~linked~ or ~evaluated~.
                   1. If _module_.[[HasTLA]] is *true*, return *false*.
-                  1. <ins>If _onDeferredNamespace_ is ~gather-async-dependencies~, let _seenForAsyncDependencies_ be _seen_; else let _seenForAsyncDependencies_ be a new empty List.</ins>
+                  1. <ins>If _deferredNamespaceHandling_ is ~gather-async-dependencies~, let _seenForAsyncDependencies_ be _seen_; else let _seenForAsyncDependencies_ be a new empty List.</ins>
                   1. For each ModuleRequest Record _request_ of _module_.[[RequestedModules]], do
                     1. Let _requiredModule_ be GetImportedModule(_module_, _request_).
                     1. If ReadyForSyncExecution(_requiredModule_, <ins>AllImportedNames(_request_.[[ImportedNames]]), ~gather-async-dependencies~,</ins> <del>_seen_</del><ins>_seenForAsyncDependencies_</ins>) is *false*, then
@@ -1053,10 +1053,10 @@ contributors: Nicolò Ribaudo
               1. <ins>For each ModuleRequest Record _request_ of GetNewOptionalIndirectExportsModuleRequests(_module_, a new ImportedNames Record { [[Direct]]: _importedNames_, [[Namespace]]: « » }, _seen_), do</ins>
                 1. <ins>If _request_.[[Phase]] is ~evaluation~, then</ins>
                   1. <ins>Let _requiredModule_ be GetImportedModule(_module_, _request_).</ins>
-                  1. <ins>If ReadyForSyncExecution(_requiredModule_, AllImportedNames(_request_.[[ImportedNames]]), _onDeferredNamespace_, _seen_) is *false*, return *false*.</ins>
+                  1. <ins>If ReadyForSyncExecution(_requiredModule_, AllImportedNames(_request_.[[ImportedNames]]), _deferredNamespaceHandling_, _seen_) is *false*, return *false*.</ins>
                 1. <ins>Else,</ins>
                   1. <ins>Assert: _request_.[[Phase]] is ~defer~.</ins>
-                  1. <ins>If _onDeferredNamespace_ is ~gather-async-dependencies~, then</ins>
+                  1. <ins>If _deferredNamespaceHandling_ is ~gather-async-dependencies~, then</ins>
                     1. <ins>If GatherAsynchronousTransitiveDependenciesForRequests(_module_, « _request_ », « », CopyPreviouslyImportedNames(_seen_)) is not empty, return *false*.</ins>
                   1. <ins>Else,</ins>
                     1. <ins>If GatherAsynchronousTransitiveDependencies(GetImportedModule(_module_, _request_)) is not empty, return *false*.</ins>
@@ -1064,7 +1064,7 @@ contributors: Nicolò Ribaudo
             </emu-alg>
 
             <emu-note>
-              <p><ins>When _onDeferredNamespace_ is ~gather-async-dependencies~, this operation checks the asynchronous dependencies of a request with the ~defer~ phase the same way as BuildEvaluationList, including those reachable through the `export defer` declarations of the requested module. The requests in [[RequestedModules]] are always checked with ~gather-async-dependencies~, because Evaluate always gathers the asynchronous dependencies of a module's `import defer` declarations, regardless of which _importedNames_ are requested.</ins></p>
+              <p><ins>When _deferredNamespaceHandling_ is ~gather-async-dependencies~, this operation checks the asynchronous dependencies of a request with the ~defer~ phase the same way as BuildEvaluationList, including those reachable through the `export defer` declarations of the requested module. The requests in [[RequestedModules]] are always checked with ~gather-async-dependencies~, because Evaluate always gathers the asynchronous dependencies of a module's `import defer` declarations, regardless of which _importedNames_ are requested.</ins></p>
             </emu-note>
           </emu-clause>
         </emu-clause>
@@ -1638,7 +1638,7 @@ contributors: Nicolò Ribaudo
                 EnsureResolvableBinding (
                   _module_: a Module Record,
                   _name_: a String,
-                  _onAmbiguous_: ~allow-ambiguous~ or ~disallow-ambiguous~,
+                  _ambiguityHandling_: ~allow-ambiguous~ or ~disallow-ambiguous~,
                 ): either a normal completion containing ~unused~ or a throw completion
               </ins>
             </h1>
@@ -1649,13 +1649,13 @@ contributors: Nicolò Ribaudo
             <emu-alg>
               1. Let _resolution_ be _module_.ResolveExport(_name_).
               1. If _resolution_ is *null*, throw a *SyntaxError* exception.
-              1. If _onAmbiguous_ is ~disallow-ambiguous~, then
+              1. If _ambiguityHandling_ is ~disallow-ambiguous~, then
                 1. If _resolution_ is ~ambiguous~, throw a *SyntaxError* exception.
                 1. Assert: _resolution_ is a ResolvedBinding Record.
               1. Return ~unused~.
             </emu-alg>
             <emu-note>
-              <p>ResolveExport has no observable side effects. Each time this operation is called with a specific _module_, _name_, _onAmbiguous_ set of arguments it must return the same result. An implementation might choose to cache the EnsureResolvableBinding results for the exports of a module.</p>
+              <p>ResolveExport has no observable side effects. Each time this operation is called with a specific _module_, _name_, _ambiguityHandling_ set of arguments it must return the same result. An implementation might choose to cache the EnsureResolvableBinding results for the exports of a module.</p>
             </emu-note>
           </emu-clause>
 
@@ -1826,18 +1826,18 @@ contributors: Nicolò Ribaudo
                   _referrer_: a Cyclic Module Record,
                   _moduleRequests_: a List of ModuleRequest Records,
                   _previouslyImportedNames_: a List of ModuleImportedNames Records,
-                  _onDeferredNamespace_: ~ignore-deferred-namespace~ or ~gather-async-dependencies~,
+                  _deferredNamespaceHandling_: ~ignore-deferred-namespace~ or ~gather-async-dependencies~,
                 ): ~unused~
               </ins>
             </h1>
             <dl class="header">
               <dt>description</dt>
-              <dd>It collects in _evaluationList_, in depth-first pre-order, the modules that need to be evaluated for _moduleRequests_ and for the `export defer` and `export * from` declarations reachable through them. If _onDeferredNamespace_ is ~gather-async-dependencies~, it also collects the asynchronous transitive dependencies of modules that are imported with the ~defer~ phase or through a namespace object, so that they are already evaluated when those modules are later evaluated synchronously. If _onDeferredNamespace_ is ~ignore-deferred-namespace~, requests with the ~defer~ phase are ignored.</dd>
+              <dd>It collects in _evaluationList_, in depth-first pre-order, the modules that need to be evaluated for _moduleRequests_ and for the `export defer` and `export * from` declarations reachable through them. If _deferredNamespaceHandling_ is ~gather-async-dependencies~, it also collects the asynchronous transitive dependencies of modules that are imported with the ~defer~ phase or through a namespace object, so that they are already evaluated when those modules are later evaluated synchronously. If _deferredNamespaceHandling_ is ~ignore-deferred-namespace~, requests with the ~defer~ phase are ignored.</dd>
             </dl>
 
             <emu-alg>
               1. For each ModuleRequest Record _request_ of _moduleRequests_, do
-                1. If _request_.[[Phase]] is ~evaluation~ or _onDeferredNamespace_ is ~gather-async-dependencies~, then
+                1. If _request_.[[Phase]] is ~evaluation~ or _deferredNamespaceHandling_ is ~gather-async-dependencies~, then
                   1. Let _requiredModule_ be GetImportedModule(_referrer_, _request_).
                   1. If _request_.[[Phase]] is ~defer~, then
                     1. NOTE: The names requested while gathering the asynchronous dependencies of a deferred module are recorded in a copy of _previouslyImportedNames_, because the modules re-exporting them are not being scheduled for evaluation: a later request with the ~evaluation~ phase for the same names must still add them to _evaluationList_.
@@ -1847,13 +1847,13 @@ contributors: Nicolò Ribaudo
                   1. If _requiredModule_ is a Cyclic Module Record, then
                     1. If _previouslyImportedNames_ does not contain a ModuleImportedNames Record whose [[Module]] field is _requiredModule_, then
                       1. Append a new ModuleImportedNames Record { [[Module]]: _requiredModule_, [[ImportedNames]]: a new ImportedNames Record { [[Direct]]: « », [[Namespace]]: « » } } to _previouslyImportedNames_.
-                    1. [id="step-buildevaluationlist-namespace-importednames"] If _onDeferredNamespace_ is ~gather-async-dependencies~ and _request_.[[ImportedNames]].[[Namespace]] is either ~all~ or not empty, then
+                    1. [id="step-buildevaluationlist-namespace-importednames"] If _deferredNamespaceHandling_ is ~gather-async-dependencies~ and _request_.[[ImportedNames]].[[Namespace]] is either ~all~ or not empty, then
                       1. Let _namespaceOptionalIndirectRequests_ be GetNewOptionalIndirectExportsModuleRequests(_requiredModule_, a new ImportedNames Record { [[Direct]]: « », [[Namespace]]: _request_.[[ImportedNames]].[[Namespace]] }, _previouslyImportedNames_).
                       1. Let _seen_ be a new empty List.
                       1. Let _previouslyImportedNamesCopy_ be CopyPreviouslyImportedNames(_previouslyImportedNames_).
                       1. Perform ListAppendUnique(_evaluationList_, GatherAsynchronousTransitiveDependenciesForRequests(_requiredModule_, _namespaceOptionalIndirectRequests_, _seen_, _previouslyImportedNamesCopy_)).
                     1. [id="step-buildevaluationlist-direct-importednames"] Let _optionalIndirectRequests_ be GetNewOptionalIndirectExportsModuleRequests(_requiredModule_, a new ImportedNames Record { [[Direct]]: _request_.[[ImportedNames]].[[Direct]], [[Namespace]]: « » }, _previouslyImportedNames_).
-                    1. Perform BuildEvaluationList(_evaluationList_, _requiredModule_, _optionalIndirectRequests_, _previouslyImportedNames_, _onDeferredNamespace_).
+                    1. Perform BuildEvaluationList(_evaluationList_, _requiredModule_, _optionalIndirectRequests_, _previouslyImportedNames_, _deferredNamespaceHandling_).
               1. Return ~unused~.
             </emu-alg>
 
