@@ -1489,7 +1489,7 @@ contributors: Nicolò Ribaudo
             1. <ins>Let _previouslyImportedNames_ be a new empty List.</ins>
             1. <ins>Perform BuildLinkingList(_linkingList_, _module_, _optionalIndirectRequests_, _previouslyImportedNames_).</ins>
             1. <ins>For each Module Record _requiredModule_ of _linkingList_, do</ins>
-              1. <ins>Assert: If _requiredModule_ is a Cyclic Module Record, _requiredModule_.[[Status]] is one of ~unlinked~, ~linked~, ~evaluating-async~, or ~evaluated~.</ins>
+              1. <ins>Assert: If _requiredModule_ is a Cyclic Module Record, then _requiredModule_.[[Status]] is one of ~unlinked~, ~linked~, ~evaluating-async~, or ~evaluated~.</ins>
               1. <ins>Perform ? _requiredModule_.Link(« »).</ins>
             1. <ins>Perform ? ValidateAllRequestedOptionalNamespaceExports(_previouslyImportedNames_).</ins>
             1. <ins>Perform ? ValidateRequestedOptionalIndirectExports(_module_, _importedNames_).</ins>
