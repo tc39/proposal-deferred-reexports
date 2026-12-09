@@ -426,7 +426,7 @@ contributors: Nicolò Ribaudo
                 <ins>an ImportedNames Record</ins>
               </td>
               <td>
-                <ins>The names imported from the requested module, used for filtering `export defer` declarations.</ins>
+                <ins>The names imported from the requested module, used for filtering `export defer` declarations</ins>
               </td>
             </tr>
           </table>
@@ -966,7 +966,7 @@ contributors: Nicolò Ribaudo
                   a Module Record
                 </td>
                 <td>
-                  The module that provides the binding
+                  The module that provides the binding.
                 </td>
               </tr>
               <tr>
