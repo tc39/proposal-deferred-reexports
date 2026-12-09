@@ -623,8 +623,8 @@ contributors: Nicolò Ribaudo
             <dd>It appends to _list1_ each element of _list2_ that _list1_ does not already contain.</dd>
           </dl>
           <emu-alg>
-            1. For each Record _r_ of _list2_, do
-              1. If _list1_ does not contain _r_, append _r_ to _list1_.
+            1. For each Record _record_ of _list2_, do
+              1. If _list1_ does not contain _record_, append _record_ to _list1_.
             1. Return ~unused~.
           </emu-alg>
         </emu-clause>
@@ -1595,10 +1595,10 @@ contributors: Nicolò Ribaudo
               <dd>It is performed once BuildLinkingList has collected in _previouslyImportedNames_ the names requested from each module while linking, and it validates the `export defer` declarations that those requests make reachable.</dd>
             </dl>
             <emu-alg>
-              1. For each ModuleImportedNames Record _r_ of _previouslyImportedNames_, do
-                1. Let _importedNames_ be _r_.[[ImportedNames]].
-                1. If _importedNames_.[[Namespace]] is ~all~, perform ? ValidateOwnNamespaceExports(_r_.[[Module]], ~all~).
-                1. Perform ? ValidateRequestedOptionalIndirectExports(_r_.[[Module]], AllImportedNames(_importedNames_)).
+              1. For each ModuleImportedNames Record _moduleImportedNames_ of _previouslyImportedNames_, do
+                1. Let _importedNames_ be _moduleImportedNames_.[[ImportedNames]].
+                1. If _importedNames_.[[Namespace]] is ~all~, perform ? ValidateOwnNamespaceExports(_moduleImportedNames_.[[Module]], ~all~).
+                1. Perform ? ValidateRequestedOptionalIndirectExports(_moduleImportedNames_.[[Module]], AllImportedNames(_importedNames_)).
               1. Return ~unused~.
             </emu-alg>
           </emu-clause>
@@ -1970,11 +1970,11 @@ contributors: Nicolò Ribaudo
 
           <emu-alg>
             1. Let _copy_ be a new empty List.
-            1. For each ModuleImportedNames Record _r_ of _previouslyImportedNames_, do
-              1. Let _importedNames_ be _r_.[[ImportedNames]].
+            1. For each ModuleImportedNames Record _moduleImportedNames_ of _previouslyImportedNames_, do
+              1. Let _importedNames_ be _moduleImportedNames_.[[ImportedNames]].
               1. If _importedNames_.[[Direct]] is ~all~, let _direct_ be ~all~; else let _direct_ be a copy of the List _importedNames_.[[Direct]].
               1. If _importedNames_.[[Namespace]] is ~all~, let _namespace_ be ~all~; else let _namespace_ be a copy of the List _importedNames_.[[Namespace]].
-              1. Append a new ModuleImportedNames Record { [[Module]]: _r_.[[Module]], [[ImportedNames]]: a new ImportedNames Record { [[Direct]]: _direct_, [[Namespace]]: _namespace_ } } to _copy_.
+              1. Append a new ModuleImportedNames Record { [[Module]]: _moduleImportedNames_.[[Module]], [[ImportedNames]]: a new ImportedNames Record { [[Direct]]: _direct_, [[Namespace]]: _namespace_ } } to _copy_.
             1. Return _copy_.
           </emu-alg>
         </emu-clause>
