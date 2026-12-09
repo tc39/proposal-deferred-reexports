@@ -2777,6 +2777,7 @@ contributors: Nicolò Ribaudo
                         1. <ins>NOTE: When linking across cycles, _module_'s exports might be resolved by ResolveExport before InitializeEnvironment is called on _module_. In that case _module_.[[Environment]] is not set up yet, so the export is marked as needing initialization, which will then be performed by InitializeEnvironment itself.</ins>
                         1. <ins>If _module_.[[PendingOptionalFilteredNamespaceExports]] does not contain _localName_, append _localName_ to _module_.[[PendingOptionalFilteredNamespaceExports]].</ins>
                       1. <ins>Else if ! _module_.[[Environment]].HasBinding(_localName_) is *false*, then</ins>
+                        1. <ins>NOTE: The binding is created first so that GetModuleNamespace finds it if a re-export cycle leads back to this export.</ins>
                         1. <ins>Perform ! _module_.[[Environment]].CreateImmutableBinding(_localName_, *true*).</ins>
                         1. <ins>Let _moduleNamespace_ be GetModuleNamespace(_importedModule_, _exportEntry_.[[ModuleRequest]].[[Phase]], _exportEntry_.[[NamespaceNamesFilter]]).</ins>
                         1. <ins>Perform ! _module_.[[Environment]].InitializeBinding(_localName_, _moduleNamespace_).</ins>
@@ -2868,6 +2869,7 @@ contributors: Nicolò Ribaudo
                     1. <ins>Perform ! _envRecord_.CreateImmutableBinding(_localName_, *true*).</ins>
                     1. <ins>Perform ! _envRecord_.InitializeBinding(_localName_, _filteredNamespace_).</ins>
                   1. <ins>Else if _module_.[[PendingOptionalFilteredNamespaceExports]] contains _localName_ and ! _envRecord_.HasBinding(_localName_) is *false*, then</ins>
+                    1. <ins>NOTE: The binding is created first so that GetModuleNamespace finds it if a re-export cycle leads back to this export.</ins>
                     1. <ins>Perform ! _envRecord_.CreateImmutableBinding(_localName_, *true*).</ins>
                     1. <ins>Let _importedModule_ be GetImportedModule(_module_, _exportEntry_.[[ModuleRequest]]).</ins>
                     1. <ins>Let _filteredNamespace_ be GetModuleNamespace(_importedModule_, _exportEntry_.[[ModuleRequest]].[[Phase]], _exportEntry_.[[NamespaceNamesFilter]]).</ins>
